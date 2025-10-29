@@ -1,0 +1,180 @@
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTT</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            background-color:  rgba(109, 89, 46, 0.527);
+            text-align: center;
+            color: rgb(119, 6, 6);
+        }
+        div{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container{
+            height: 70vh;
+            display: flex;
+            gap: 1.5vmin;
+            justify-content: center;
+            text-align: center;
+        }
+        .game{
+            height: 60vmin;
+            width: 60vmin;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5vmin;
+            justify-content: center;
+            text-align: center;
+        }
+        .box{
+           
+            height: 18vmin;
+            width: 18vmin;
+            border-radius: 1rem;
+            box-shadow: 0 0 16rem rgba(0, 0, 0, 0.3);
+            font-size: 7vmin;
+            color: coral;
+            background-color: white;
+        }
+        #reset-btn{
+            padding: 1rem;
+            font-size: 1.25rem;
+            background-color: rgba(0, 0, 0, 0.638);
+            color: blanchedalmond;
+            border-radius: 1rem;
+            box-shadow: 0 0 16rem rgba(0, 0, 0, 0.3);
+            font-family: 'Times New Roman', Times, serif;
+            gap: 1.5vmin;
+        }
+        #new-btn{
+            padding: 1rem;
+            font-size: 1.25rem;
+            background-color: rgba(0, 0, 0, 0.638);
+            color: blanchedalmond;
+            border-radius: 1rem;
+            box-shadow: 0 0 16rem rgba(143, 82, 82, 0.577);
+            font-family: 'Times New Roman', Times, serif;
+             gap: 1.5vmin;
+        }
+        .msg-container{
+            color: rgba;
+            font-size: 5vmin;
+        }
+        .msg-container{
+            height: 20vmin;
+            
+        }
+       </style>
+ </head>
+ <body>
+    <div class="msg-container">
+        <div class="msg">Winer</div>
+    </div>
+
+    <div>
+        <h1>
+            This is Tic-Tac game
+        </h1>
+        
+    </div>
+  <div class="container">
+    <div class="game">
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+         <button class="box"></button>
+       
+
+    </div>
+    
+</div>
+
+<div class="btn">
+    <button id="reset-btn">Reset</button>
+    <button id="new-btn">New Game</button>
+</div>
+<script>
+    let boxes = document.querySelectorAll('.box');
+    let resetBtn = document.getElementById('reset-btn');
+    let newBtn = document.getElementById('new-btn');
+    let msgContainer = document.querySelector('.msg-container');
+    let msg = document.querySelector('.msg');
+    let currentPlayer = 'X';
+    let gameActive = true;
+    const winningConditions = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6]
+    ];
+    const handleBoxClick = (clickedBoxEvent) => {
+        const clickedBox = clickedBoxEvent.target;
+        const clickedBoxIndex = Array.from(boxes).indexOf(clickedBox);
+        if (clickedBox.textContent !== '' || !gameActive) {
+            return;
+        }
+        clickedBox.textContent = currentPlayer;
+        checkResult();
+    };
+    const checkResult = () => {
+        let roundWon = false;
+        for (let i = 0; i <= 7; i++) {
+            const winCondition = winningConditions[i];
+            const a = boxes[winCondition[0]].textContent;
+            const b = boxes[winCondition[1]].textContent;
+            const c = boxes[winCondition[2]].textContent;
+            if (a === '' || b === '' || c === '') {
+                continue;
+            }
+            if (a === b && b === c) {
+                roundWon = true;
+                break;
+            }
+        }
+        if (roundWon) {
+            msg.textContent = `Player ${currentPlayer} wins!`;
+            gameActive = false;
+            return;
+        }
+        let roundDraw = !Array.from(boxes).some(box => box.textContent === '');
+        if (roundDraw) {
+            msg.textContent = 'Game ended in a draw!';
+            gameActive = false;
+            return;
+        }
+        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+    };
+    const resetGame = () => {
+        currentPlayer = 'X';
+        gameActive = true;
+        msg.textContent = '';
+        boxes.forEach(box => box.textContent = '');
+    };
+    boxes.forEach(box => box.addEventListener('click', handleBoxClick));
+    resetBtn.addEventListener('click', resetGame);
+    newBtn.addEventListener('click', resetGame);
+
+</script>
+
+
+ </body>
+ </html>
